@@ -268,7 +268,7 @@ export default async function BlogPost({
         {/* Featured Image */}
         {post.image && (
           <Image
-            src={`${process.env.NEXT_PUBLIC_API_URL}${post.image.url}`}
+            src={post.image.cloudinaryUrl||post.image.url}
             alt={post.title}
             className="rounded-3xl mb-6 w-full h-[550px] object-cover"
             width={1200}

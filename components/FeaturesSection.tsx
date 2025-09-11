@@ -52,7 +52,7 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
           <div
             className="lg:h-screen w-full lg:sticky top-0  left-20 bg-no-repeat featureBg hidden lg:block"
             style={{
-              backgroundImage: `url(${block.features[activeFeature].bgImage.cloudinaryUrl}||${block.features[activeFeature].bgImage.url})`,
+              backgroundImage: `url(${block.features[activeFeature].bgImage.cloudinaryUrl || block.features[activeFeature].bgImage.url})`,
             }}
           />
         )}

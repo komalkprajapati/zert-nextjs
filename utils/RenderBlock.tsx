@@ -118,8 +118,8 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                           src={block.imageDashboard.cloudinaryUrl || block.imageDashboard.url}
                           alt="Digital wallet preview"
                           className="w-full max-w-[972px] aspect-[862/614] object-cover"
-                          height={200}
-                          width={200}
+                          height={900}
+                          width={900}
                         />
 
                       )}
@@ -137,8 +137,8 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                         src={block.imagePhone.cloudinaryUrl||block.imagePhone.url}
                         alt="Mobile wallet preview"
                         className="aspect-[250/200] em:aspect-[350/400] md:aspect-[350/548] object-contain"
-                        height={200}
-                        width={200}
+                        height={500}
+                        width={500}
                       />
                     </motion.div>
                   </div>
@@ -173,7 +173,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                             className="p-[27px] flex-1 bg-[#1b1f27] basis-full lg:basis-[31%] max-w-[650px] rounded-2xl border border-[#94a0b8cc]"
                             style={{
                               backgroundImage: card.bg
-                                ? `url(${card.bg.cloudinaryUrl}||${card.bg.url})`
+                                ? `url(${card.bg.cloudinaryUrl ||  card.bg.url })`
                                 : "none",
                               backgroundSize: "400px 400px",
                               backgroundRepeat: "no-repeat",
