@@ -59,7 +59,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
       <div className="bg-[#23272f] text-white text-sm px-12 py-4 flex items-center gap-5">
         {navbar.smallLogo && (
           <Image
-            src={`${process.env.NEXT_PUBLIC_API_URL}${navbar.smallLogo.url}`}
+            src={navbar.smallLogo.url}
             alt="small-logo"
             width={45}
             height={45}
@@ -75,7 +75,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
               <div className="flex items-center justify-center gap-2">
                 {navbar.logo && (
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${navbar.logo.url}`}
+                    src={navbar.logo.url}
                     alt="logo"
                     width={60}
                     height={60}
@@ -100,7 +100,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
                     </span>
                     {navbar.dropDown?.dIcon && (
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_API_URL}${navbar.dropDown.dIcon.url}`}
+                        src={navbar.dropDown.dIcon.url}
                         alt="dIcon"
                          width={20}
                     height={20}
@@ -127,7 +127,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
                           } rounded-md transition-all`}
                         >
                           <Image
-                            src={`${process.env.NEXT_PUBLIC_API_URL}${item.icon.url}`}
+                            src={item.icon.url}
                             className="h-12 w-12"
                             alt="icon"
                             height={20}
@@ -159,7 +159,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
                   onClick={() => setLangOpen(!isLangOpen)}
                 >
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${navbar.translation.url}`}
+                    src={navbar.translation.url}
                     alt="translate"
                     className="h-7"
                     width={60}
