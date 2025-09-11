@@ -115,7 +115,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                     >
                       {block.imageDashboard && (
                         <Image
-                          src={`${process.env.NEXT_PUBLIC_API_URL}${block.imageDashboard.url}`}
+                          src={block.imageDashboard.url}
                           alt="Digital wallet preview"
                           className="w-full max-w-[972px] aspect-[862/614] object-cover"
                           height={200}
@@ -134,7 +134,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                       className="absolute -right-10 em:right-0 -bottom-[100px] em:-bottom-[100px] w-full max-w-[300px] em:max-w-[348px] h-[500px] em:h-[400px] md:h-[546px]  rotate-y-180"
                     >
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_API_URL}${block.imagePhone.url}`}
+                        src={block.imagePhone.url}
                         alt="Mobile wallet preview"
                         className="aspect-[250/200] em:aspect-[350/400] md:aspect-[350/548] object-contain"
                         height={200}
@@ -184,7 +184,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                             {card.icon && (
                               <div className="w-11 h-11 rounded-full ">
                                 <Image
-                                  src={`${process.env.NEXT_PUBLIC_API_URL}${card.icon.url}`}
+                                  src={card.icon.url}
                                   alt={card.title}
                                   width={45}
                                   height={45}
@@ -319,7 +319,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                                 <div className="h-[240px] lg:h-[304px] w-full">
                                   {article.image?.url ? (
                                     <Image
-                                      src={`${process.env.NEXT_PUBLIC_API_URL}${article.image.url}`}
+                                      src={article.image.url}
                                       alt={article.title}
                                       width={1000}
                                       height={545}
