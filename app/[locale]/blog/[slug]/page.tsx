@@ -249,7 +249,7 @@ export default async function BlogPost({
           )}
         </div>
 
-        <h1 className="text-7xl w-[60%] leading-20 font-bold mb-4 text-white">
+        <h1 className=" text-4xl w-[60%] leading-15  font-bold mb-4 text-white md:text-7xl md:leading-20">
           {post.title}
         </h1>
       </div>
@@ -270,7 +270,7 @@ export default async function BlogPost({
           <Image
             src={post.image.cloudinaryUrl||post.image.url}
             alt={post.title}
-            className="rounded-3xl mb-6 w-full h-[550px] object-cover"
+            className="rounded-3xl mb-6 md:w-full  md:h-[550px] w-[939px] object-cover"
             width={1200}
             height={630}
           />

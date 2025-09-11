@@ -4,7 +4,7 @@ import Image from "next/image";
 
 interface ImageField {
   url: string;
-   cloudinaryUrl : string;
+  cloudinaryUrl: string;
 }
 
 interface Feature {
@@ -20,9 +20,10 @@ interface Feature {
 interface Blocktype {
   features: Feature[];
 }
-export default function FeaturesSection({ block }: { block: Blocktype  }) {
+
+export default function FeaturesSection({ block }: { block: Blocktype }) {
   const [activeFeature, setActiveFeature] = useState(0);
-  const featureRefs = useRef<(HTMLDivElement | null)[]>([] );
+  const featureRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -34,7 +35,7 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
           }
         });
       },
-      { threshold: 0.5 } // adjust for sensitivity
+      { threshold: 0.5 }
     );
 
     featureRefs.current.forEach((ref) => {
@@ -45,38 +46,45 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
   }, []);
 
   return (
-    <section className="bg-[#1b1f27] relative overflow-clip ">
+    <section className="bg-[#1b1f27] relative overflow-clip">
       {/* Sticky background */}
-      <div className="w-[300vw] h-[300vh] absolute top-0 left-120">
+      <div className="absolute inset-0">
         {block.features?.[activeFeature]?.bgImage && (
           <div
-            className="lg:h-screen w-full lg:sticky top-0  left-20 bg-no-repeat featureBg hidden lg:block"
+            className="hidden lg:block h-screen w-[60%] lg:sticky top-0 left-100 bg-no-repeat bg-cover bg-center"
             style={{
-              backgroundImage: `url(${block.features[activeFeature].bgImage.cloudinaryUrl || block.features[activeFeature].bgImage.url})`,
+              backgroundImage: `url(${
+                block.features[activeFeature].bgImage.cloudinaryUrl ||
+                block.features[activeFeature].bgImage.url
+              })`,
             }}
           />
         )}
       </div>
 
       <div className="flex w-full lg:h-[300vh] bg-[#1b1f27] py-[54px] lg:py-0">
-        <div className="container">
-          <div className="flex  w-full  px-53">
+        <div className="container  mx-auto">
+          <div className="flex w-full px-4 lg:px-12 ">
             {/* Left side feature list */}
-            <div className="flex flex-col w-full justify-center gap-[100px] lg:gap-0">
+            <div className="flex flex-col w-full justify-center gap-[100px] lg:gap-0 md:px-30   ">
               {block.features?.map((feature, i) => (
                 <div
-                  key={i} 
-                  ref={(el) => {(featureRefs.current[i] = el)}}
+                  key={i}
+                  ref={(el) => {
+                    featureRefs.current[i] = el;
+                  }}
                   data-index={i}
-                  className="featureBg w-full"
+                  className="w-full"
                 >
-                  <div className="flex flex-col justify-center lg:h-screen w-full relative z-10 max-w-[650px] lg:max-w-full ml-auto lg:ml-0 mr-auto lg:mr-0 ">
+                  <div className="flex flex-col justify-center lg:h-screen w-full relative z-10 max-w-[650px] lg:max-w-full mx-auto">
                     {/* Icon */}
                     {feature.icon && (
                       <div className="w-10 h-10 flex relative justify-center bg-[#3f7fff4d] rounded-full">
                         <Image
-                          src={feature.icon.cloudinaryUrl||feature.icon.url}
-                          alt={feature.heading}
+                          src={
+                            feature.icon.cloudinaryUrl || feature.icon.url
+                          }
+                          alt={feature.heading + " icon"}
                           width={40}
                           height={40}
                           className="object-contain"
@@ -113,15 +121,18 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
             </div>
 
             {/* Right sticky image (desktop) */}
-            <div className="hidden lg:flex w-full lg:h-screen items-center relative lg:sticky  lg:top-0 max-w-[650px] lg:max-w-full pt-[60px] lg:pt-20">
+            <div className="hidden lg:flex w-full lg:h-screen items-center relative lg:sticky lg:top-0 max-w-[750px] pt-[60px] lg:pt-20">
               {block.features?.[activeFeature]?.sideImage && (
-                <div className="w-[850px] 1xl:w-[820px] h-[650px] 1xl:h-[586px] relative lg:absolute lg:left-30">
+                <div className="w-[850px] xl:w-[920px] h-[650px] xl:h-[680px] relative lg:absolute lg:left-0">
                   <Image
-                    src={block.features[activeFeature].sideImage.cloudinaryUrl||block.features[activeFeature].sideImage.url}
-                    alt="Side Image"
+                    src={
+                      block.features[activeFeature].sideImage.cloudinaryUrl ||
+                      block.features[activeFeature].sideImage.url
+                    }
+                    alt={block.features[activeFeature].heading + " side image"}
                     width={705}
                     height={513}
-                    className="w-full h-full rounded-2xl"
+                    className="w-full h-full rounded-2xl object-contain"
                   />
                 </div>
               )}
