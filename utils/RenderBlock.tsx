@@ -172,14 +172,13 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                             key={i}
                             className="p-[27px] flex-1 bg-[#1b1f27] basis-full lg:basis-[31%] max-w-[650px] rounded-2xl border border-[#94a0b8cc]"
                             style={{
-                              backgroundImage: card.bg
-                                ? `url(${card.bg.cloudinaryUrl ||  card.bg.url })`
-                                : "none",
+                              backgroundImage: card.bgImg ? `url(${card.bgImg.cloudinaryUrl ||  card.bgImg.url })`: "none",
                               backgroundSize: "400px 400px",
                               backgroundRepeat: "no-repeat",
                               backgroundPosition: card.bgPosition
                             }}
                           >
+                            
                             {/* Icon */}
                             {card.icon && (
                               <div className="w-11 h-11 rounded-full ">
