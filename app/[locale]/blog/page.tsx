@@ -7,7 +7,7 @@ import Image from "next/image";
 interface Post {
   id: number,
   slug: string,
-  image: {url:string},
+  image: {url:string, cloudinaryUrl : string;},
   title: string,
   publishedAt: string
 }
@@ -35,7 +35,7 @@ export default async function Blog({ params }:{params:  Promise<{ locale: string
               <div className="h-[240px] lg:h-[354px] w-full">
                 {post.image && (
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${post.image.url}`}
+                    src={post.image.cloudinaryUrl||post.image.url}
                     alt={post.title}
                     className="w-full h-full object-cover"
                     width={200}

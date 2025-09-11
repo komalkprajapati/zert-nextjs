@@ -4,6 +4,7 @@ import Image from "next/image";
 
 interface ImageField {
   url: string;
+   cloudinaryUrl : string;
 }
 
 interface Feature {
@@ -51,7 +52,7 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
           <div
             className="lg:h-screen w-full lg:sticky top-0  left-20 bg-no-repeat featureBg hidden lg:block"
             style={{
-              backgroundImage: `url(${process.env.NEXT_PUBLIC_API_URL}${block.features[activeFeature].bgImage.url})`,
+              backgroundImage: `url(${block.features[activeFeature].bgImage.cloudinaryUrl}||${block.features[activeFeature].bgImage.url})`,
             }}
           />
         )}
@@ -74,7 +75,7 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
                     {feature.icon && (
                       <div className="w-10 h-10 flex relative justify-center bg-[#3f7fff4d] rounded-full">
                         <Image
-                          src={`${process.env.NEXT_PUBLIC_API_URL}${feature.icon.url}`}
+                          src={feature.icon.cloudinaryUrl||feature.icon.url}
                           alt={feature.heading}
                           width={40}
                           height={40}
@@ -116,7 +117,7 @@ export default function FeaturesSection({ block }: { block: Blocktype  }) {
               {block.features?.[activeFeature]?.sideImage && (
                 <div className="w-[850px] 1xl:w-[820px] h-[650px] 1xl:h-[586px] relative lg:absolute lg:left-30">
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_API_URL}${block.features[activeFeature].sideImage.url}`}
+                    src={block.features[activeFeature].sideImage.cloudinaryUrl||block.features[activeFeature].sideImage.url}
                     alt="Side Image"
                     width={705}
                     height={513}

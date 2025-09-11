@@ -8,6 +8,7 @@ import Link from "next/link";
 interface FooterLink {
   label: string;
   url: string;
+    
 }
 
 interface FooterSection {
@@ -23,6 +24,7 @@ interface Newsletter {
 
 interface Translation {
   url: string;
+  cloudinaryUrl : string;
 }
 
 interface LanguageOption {
@@ -37,11 +39,12 @@ interface LegalLink {
 
 interface SocialLink {
   url: string;
-  icon: { url: string };
+  icon: { url: string , cloudinaryUrl : string;};
+  
 }
 
 interface FooterData {
-  logo?: { url: string };
+  logo?: { url: string ,cloudinaryUrl : string;};
   logoname: string;
   copyright: string;
   sections?: FooterSection[];
@@ -74,7 +77,7 @@ export default function Footer({ footer }: { footer: FooterData }) {
                             <div className="flex gap-3 items-center ">
                                 {footer.logo && (
                                     <Image
-                                        src={`${process.env.NEXT_PUBLIC_API_URL}${footer.logo.url}`}
+                                        src={footer.logo.cloudinaryUrl||footer.logo.url}
                                         alt="logo"
                                         width={60}
                                         height={60}
@@ -163,7 +166,7 @@ export default function Footer({ footer }: { footer: FooterData }) {
                                 onClick={() => setLangOpen(!isLangOpen)}
                             >
                                 <Image
-                                    src={`${process.env.NEXT_PUBLIC_API_URL}${footer.translation.url}`}
+                                    src={footer.translation.cloudinaryUrl||footer.translation.url}
                                     alt="translate"
                                     className="h-7"
                                      width={60}
@@ -200,7 +203,7 @@ export default function Footer({ footer }: { footer: FooterData }) {
                             {footer.socialLinks.map((item, i) => (
                                 <a key={i} href={item.url}>
                                     <Image
-                                        src={`${process.env.NEXT_PUBLIC_API_URL}${item.icon.url}`}
+                                        src={item.icon.cloudinaryUrl||item.icon.url}
                                         alt="image"
                                         className="h-7 w-7 hover:opacity-80 transition"
                                          width={60}

@@ -115,7 +115,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                     >
                       {block.imageDashboard && (
                         <Image
-                          src={block.imageDashboard.url}
+                          src={block.imageDashboard.cloudinaryUrl || block.imageDashboard.url}
                           alt="Digital wallet preview"
                           className="w-full max-w-[972px] aspect-[862/614] object-cover"
                           height={200}
@@ -134,7 +134,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                       className="absolute -right-10 em:right-0 -bottom-[100px] em:-bottom-[100px] w-full max-w-[300px] em:max-w-[348px] h-[500px] em:h-[400px] md:h-[546px]  rotate-y-180"
                     >
                       <Image
-                        src={block.imagePhone.url}
+                        src={block.imagePhone.cloudinaryUrl||block.imagePhone.url}
                         alt="Mobile wallet preview"
                         className="aspect-[250/200] em:aspect-[350/400] md:aspect-[350/548] object-contain"
                         height={200}
@@ -173,7 +173,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                             className="p-[27px] flex-1 bg-[#1b1f27] basis-full lg:basis-[31%] max-w-[650px] rounded-2xl border border-[#94a0b8cc]"
                             style={{
                               backgroundImage: card.bg
-                                ? `url(http://localhost:3000${card.bg.url})`
+                                ? `url(${card.bg.cloudinaryUrl}||${card.bg.url})`
                                 : "none",
                               backgroundSize: "400px 400px",
                               backgroundRepeat: "no-repeat",
@@ -184,7 +184,7 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                             {card.icon && (
                               <div className="w-11 h-11 rounded-full ">
                                 <Image
-                                  src={card.icon.url}
+                                  src={card.icon.cloudinaryUrl||card.icon.url}
                                   alt={card.title}
                                   width={45}
                                   height={45}
@@ -317,9 +317,9 @@ const RenderBlock = ({ layout }: { layout: any[] }) => {
                               {/* Image + Label */}
                               <div className="max-h-[304px] min-h-[100px] relative">
                                 <div className="h-[240px] lg:h-[304px] w-full">
-                                  {article.image?.url ? (
+                                  {article.image? (
                                     <Image
-                                      src={article.image.url}
+                                      src={article.image.cloudinaryUrl||article.image.url}
                                       alt={article.title}
                                       width={1000}
                                       height={545}
