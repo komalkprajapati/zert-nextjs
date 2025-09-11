@@ -8,6 +8,7 @@ import Image from "next/image";
 // ✅ Interfaces for Navbar Props
 interface NavbarImage {
   url: string;
+  cloudinaryUrl : string;
 }
 
 interface NavbarDropDownItem {
@@ -75,7 +76,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
               <div className="flex items-center justify-center gap-2">
                 {navbar.logo && (
                   <Image
-                    src={navbar.logo.url}
+                    src={navbar.logo.cloudinaryUrl}
                     alt="logo"
                     width={60}
                     height={60}
@@ -100,7 +101,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
                     </span>
                     {navbar.dropDown?.dIcon && (
                       <Image
-                        src={navbar.dropDown.dIcon.url}
+                        src={navbar.dropDown.dIcon.cloudinaryUrl}
                         alt="dIcon"
                          width={20}
                     height={20}
@@ -127,7 +128,7 @@ export default function Navbar({ navbar }: { navbar: NavbarData }) {
                           } rounded-md transition-all`}
                         >
                           <Image
-                            src={item.icon.url}
+                            src={item.icon.cloudinaryUrl}
                             className="h-12 w-12"
                             alt="icon"
                             height={20}
